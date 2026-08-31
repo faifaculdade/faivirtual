@@ -379,13 +379,13 @@
         }
 
         .btn-tour {
-    background: rgb(255 255 255 / 85%);
+    background: #009fff;
     backdrop-filter: blur(12px);
     padding: 14px 38px;
     border-radius: 12px;
     font-size: 1.2rem;
     font-weight: 600;
-    color: #009fff;
+    color: #ffffff;
     cursor: pointer;
     transition: all 0.3s ease;
     box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
@@ -393,8 +393,9 @@
         }
 
         .btn-tour:hover {
-            background: rgba(255,255,255,0.4);
-            transform: scale(1.02);
+    background: white;
+    transform: scale(1.02);
+    color: #009fff;
         }
 
         .btn-tour.hidden {
@@ -502,7 +503,7 @@
         }
 
         .menu-item i { width: 28px; font-size: 1.3rem; color: #666; }
-        .menu-item:hover { background: #e0e0e0; transform: translateX(5px); }
+        .menu-item:hover { background: #e0e0e0; }
 
         .social-section {
             margin-top: auto;
@@ -521,14 +522,14 @@
         .social-buttons {
             display: flex;
             justify-content: space-around;
-            gap: 15px;
+            gap: 0px;
             flex-wrap: wrap;
         }
 
         .social-btn {
-            width: 48px;
-            height: 48px;
-            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            border-radius: 25%;
             display: flex;
             align-items: center;
             justify-content: center;
@@ -828,12 +829,15 @@
     border-radius: 100% !important;
     cursor: pointer !important;
     z-index: 9999 !important;
-    background-image: url(https://i.imgur.com/W7TTRLi.png);
-    background-size: 50px;
+    background-image: url(/seta_up.png);
+    background-size: 24px;
     background-position: center;
     background-repeat: no-repeat;
     width: 50px;
     height: 50px;
+    width: 40px;
+    height: 40px;
+    border: 4px solid;
         }
         
         /* Força o posicionamento correto dos hotspots */
@@ -844,6 +848,19 @@
         .pnlm-hotspot-container .pnlm-hotspot {
             pointer-events: auto !important;
         }
+        #share-it {
+    position: absolute;
+    backdrop-filter: blur(12px);
+    width: 48px;
+    height: 48px;
+    border-radius: 12%;
+    background: rgb(255 255 255 / 60%);
+    float: left;
+    left: 25px;
+    font-size: 25px;
+    color: #009fff;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+}
     </style>
 </head>
 <body>
@@ -857,6 +874,8 @@
   <path d="M3 6h18M3 12h18M3 18h18"></path>
 </svg>
         </div>
+        
+        <button id="share-it"><i id="whatsapp" class="fa fa-share-alt"></i></button>
     </div>
     <div class="home-content">
         <img src="https://i.imgur.com/ULtKcpz.jpeg" alt="Logo Empresa" class="company-logo">
@@ -887,6 +906,9 @@
     </div>
     <div class="menu-items">
         <div id="quemSomosBtn" class="menu-item"><i class="fas fa-info-circle"></i> Sobre Nós</div>
+        <div id="mapa" class="menu-item">
+    <i class="fas fa-location-dot"></i>Localização</div>
+        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d345.80230497916875!2d-41.850677484113!3d-11.312295010654948!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x7692b4d44f3b8d7%3A0x18d362f35628b7c4!2sFaculdade%20Irec%C3%AA%20-%20FAI!5e0!3m2!1spt-PT!2sbr!4v1785972901769!5m2!1spt-PT!2sbr" width="100%" height="auto" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>
     </div>
     
     <div class="social-section">
@@ -1011,6 +1033,7 @@
     const galleriesData = [
         { 
             name: "Campus I", 
+            prefix: "CI",
             thumbnail: "https://i.imgur.com/1lNPANP.jpeg", 
             images: [
                 { 
@@ -1033,6 +1056,7 @@
         },
         { 
             name: "Campus II", 
+            prefix: "CII",
             thumbnail: "https://i.imgur.com/TNRc46H.jpeg", 
             images: [
                 { 
@@ -1068,6 +1092,7 @@
         },
         { 
             name: "Labs", 
+            prefix: "Labs",
             thumbnail: "https://i.imgur.com/rxFaAk2.jpeg", 
             images: [
                 { url: "https://i.imgur.com/LWhTMN8.jpeg", title: "Multidisciplinar I" },
@@ -1219,6 +1244,7 @@
             type: "equirectangular",
             panorama: url,
             autoLoad: true,
+            orientation: true,
             showZoomCtrl: true,
             showFullscreenCtrl: true,
             compass: false,
@@ -1388,7 +1414,7 @@
     function showGalleriesArea() {
         renderGalleriesStrip();
         galleriesStrip.classList.add('visible');
-        btnTourContainer.style.display = 'none';
+        btnTourContainer.style.display = 'flex';
         setTimeout(() => {
             galleriesStrip.scrollIntoView({ behavior: 'smooth', block: 'center' });
         }, 50);
@@ -1433,7 +1459,7 @@
     closeModalBtn.addEventListener('click', () => modalOverlay.classList.remove('active'));
     whatsappContactBtn.addEventListener('click', () => window.open("https://wa.me/+5574999316209?text=Olá! Gostaria de mais informações.", "_blank"));
     modalOverlay.addEventListener('click', (e) => { if(e.target === modalOverlay) modalOverlay.classList.remove('active'); });
-    footerCredit.addEventListener('click', () => window.open("https://wa.me/?text=Olá! Vi o Tour Virtual 360 e gostaria de mais informações.", "_blank"));
+    footerCredit.addEventListener('click', () => window.open("https://wa.me/+5574999668299?text=Olá! Vi o Tour Virtual 360 e gostaria de saber mais informações.", "_blank"));
 
     // ===== INICIALIZAÇÃO =====
     galleriesStrip.classList.remove('visible');
@@ -1467,6 +1493,29 @@
             window.addEventListener('deviceorientation', handleDeviceOrientation);
         }
     }
+</script>
+    
+    <script>
+document.getElementById('share-it').addEventListener('click', function() {
+  const url = 'https://tourvirtualfai.page.gd';
+  const title = 'Tour Virtual FAI';
+  const text = 'Confira o Tour Virtual da FAI!';
+  
+  // Verifica se o navegador suporta a Web Share API
+  if (navigator.share) {
+    navigator.share({
+      title: title,
+      text: text,
+      url: url
+    })
+    .then(() => console.log('Compartilhado com sucesso!'))
+    .catch((error) => console.log('Erro ao compartilhar:', error));
+  } else {
+    // Fallback: abre o WhatsApp com o link
+    const whatsappUrl = `https://api.whatsapp.com/send?text=${encodeURIComponent(text + ' ' + url)}`;
+    window.open(whatsappUrl, '_blank');
+  }
+});
 </script>
 </body>
 </html>
